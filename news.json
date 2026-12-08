@@ -3,24 +3,16 @@
     "date": "2026-12-08",
     "tag": "Site",
     "title": "The site is live",
-    "body": "This is the new home of the server: news, the Android client, and accounts. It works on a phone and on a desktop, in Arabic and English.",
+    "body": "Explore the Black Lotus world and follow game updates here, in Arabic or English.",
     "title_ar": "الموقع اشتغل",
-    "body_ar": "ده البيت الجديد للسيرفر: الأخبار، نسخة الأندرويد، والحسابات. بيفتح على الموبايل والكمبيوتر، بالعربي والإنجليزي."
+    "body_ar": "اكتشف عالم بلاك لوتس وتابع تحديثات اللعبة هنا بالعربي أو الإنجليزي."
   },
   {
     "date": "2026-12-08",
     "tag": "Accounts",
-    "title": "Accounts open with the public server",
-    "body": "Your account is made on the game server, and the same name and password sign you into the client. The public server address is the last piece, and it will be announced here.",
-    "title_ar": "الحسابات تفتح مع السيرفر العام",
-    "body_ar": "حسابك بيتعمل على سيرفر اللعبة، ونفس الاسم والباسورد بتدخل بيهم اللعبة. فاضل عنوان السيرفر العام، وهيتعلن هنا."
-  },
-  {
-    "date": "2026-12-07",
-    "tag": "Client",
-    "title": "Client build available",
-    "body": "The Android client is published in our release feed. The download button always takes the newest build, and every earlier build stays listed.",
-    "title_ar": "نسخة اللعبة متاحة",
-    "body_ar": "نسخة الأندرويد منشورة في صفحة الإصدارات. زر التحميل بيجيب أحدث نسخة على طول، وكل النسخ القديمة موجودة."
+    "title": "Game access",
+    "body": "Signup is closed. We’ll publish the Android client once it connects to the public server.",
+    "title_ar": "الدخول للعبة",
+    "body_ar": "إنشاء الحسابات مقفول. هننشر نسخة الأندرويد لما تتصل بالسيرفر العام."
   }
 ]
