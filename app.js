@@ -285,7 +285,7 @@
     var key = "bl-release:" + repo + ":" + (S.preferredTag || "");
     try {
       var cached = JSON.parse(localStorage.getItem(key) || "null");
-      if (cached && cached.rel && Date.now() - cached.at < 3600000) {
+      if (cached && cached.rel && cached.rel.asset && Date.now() - cached.at < 3600000) {
         release = cached.rel;
         renderRelease();
         return;
