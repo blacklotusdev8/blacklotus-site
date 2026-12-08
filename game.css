@@ -1,0 +1,232 @@
+/* The public site's stylesheet, served at /static/style.css.
+
+   The visual language is the client's own furniture, not a game-site template: the gold plaque
+   button with pointed ends (the start screen's button), the slate panel with a hairline gold
+   border and a diamond on its top edge (the login panel), the jade diamond bullet (the server-name
+   field and the blade glow), cream letterspaced serif caps, and the client's art in a double
+   hairline frame. Fonts are self-hosted OFL faces so a page makes no outside request. */
+
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(assets/fonts/Amiri-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+
+:root{
+  --ink:#080b0e;--ink2:#0d1216;--panel:#141c22;--panel2:#0f161b;
+  --gold:#e6c27a;--gold-hi:#fdf2cf;--gold-mid:#e0bd72;--gold-lo:#b8863a;--gold-dark:#6b4c17;
+  --cream:#efe6d2;--muted:#a99c82;--jade:#3fdc9b;
+  --line:#e6c27a2b;--line2:#e6c27a55;--tip:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--ink);color:var(--cream);
+  font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold-hi)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 26px}
+.narrow{max-width:600px;margin:0 auto}
+.small{color:var(--muted);font-size:14px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+main{padding-top:74px}
+body.home main{padding-top:0}
+
+/* ---------- the client's plaque button ---------- */
+.plaque{--inset:1.5px;position:relative;display:inline-block;border:0;cursor:pointer;padding:0;margin:0;
+  font:inherit;text-decoration:none;background:linear-gradient(180deg,#8a6420,#5d4113);
+  clip-path:polygon(var(--tip) 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,var(--tip) 100%,0 50%)}
+.plaque>span{display:block;padding:15px 46px;color:#2b1d07;
+  font:700 15px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;
+  background:linear-gradient(180deg,#fdf2cf 0,#f4dc9e 36%,#e2bf75 52%,#c2933f 100%);
+  clip-path:polygon(calc(var(--tip) + var(--inset)) var(--inset),calc(100% - var(--tip) - var(--inset)) var(--inset),calc(100% - var(--inset)) 50%,calc(100% - var(--tip) - var(--inset)) calc(100% - var(--inset)),calc(var(--tip) + var(--inset)) calc(100% - var(--inset)),var(--inset) 50%)}
+.plaque:hover>span{background:linear-gradient(180deg,#fffbe8 0,#f8e6b4 36%,#eccd88 52%,#cf9f49 100%)}
+.plaque:active>span{transform:translateY(1px)}
+.plaque.sm>span{padding:11px 26px;font-size:12.5px;letter-spacing:.16em}
+.plaque.ghost{background:linear-gradient(180deg,#e6c27a66,#8a642066)}
+.plaque.ghost>span{background:linear-gradient(180deg,#131a20,#0a0f13);color:var(--gold)}
+.plaque.ghost:hover>span{background:linear-gradient(180deg,#1a232b,#0e1419);color:var(--gold-hi)}
+.plaque.off{background:#2b3037}
+.plaque.off>span{background:#232a31;color:#8d8571}
+
+/* ---------- header ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(180deg,#080b0eee,#080b0e66 70%,transparent);border-bottom:1px solid #e6c27a1f}
+.bar>.wrap{display:flex;align-items:center;gap:18px;height:74px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--gold);font:700 17px/1 Cinzel,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.brand:hover{color:var(--gold-hi)}
+.bar nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.bar nav a{color:#d8cdb6;font:600 12.5px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+.bar nav a:hover{color:var(--gold-hi)}
+.bar nav a.lang{color:var(--jade);letter-spacing:.06em;font-family:Amiri,serif;font-size:15px;text-transform:none}
+.bar nav .plaque{margin-left:2px}
+.bar nav .plaque>span{color:#2b1d07}
+.bar nav .plaque.ghost>span{color:var(--gold)}
+
+/* ---------- page furniture ---------- */
+.page-h1{margin:0;padding:56px 0 0;text-align:center;font:700 clamp(28px,3.6vw,44px)/1.1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6dd,#e8c98a 60%,#b98a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:64px 0}
+.sec.alt{background:linear-gradient(180deg,#0a0e12,#080b0e);border-top:1px solid #e6c27a14;border-bottom:1px solid #e6c27a14}
+.h2{margin:0 0 10px;font:700 clamp(24px,2.9vw,36px)/1.15 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6dd,#e8c98a 60%,#b98a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{display:flex;align-items:center;gap:12px;margin:0 0 34px;max-width:420px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.rule i:first-child{background:linear-gradient(90deg,transparent,var(--line2))}
+.rule b{width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}
+.kicker{color:var(--muted);max-width:600px;margin:0 0 34px}
+
+/* ---------- panel: the login panel's chrome ---------- */
+.panel{position:relative;margin:0 0 20px;padding:28px 26px 26px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #e6c27a26;border-top-color:#e6c27a55}
+.panel:before{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}
+.panel h2{margin:0 0 6px;font:700 20px/1.25 Cinzel,Georgia,serif;letter-spacing:.06em;color:#fff4dc;text-transform:uppercase}
+.panel b{color:#fff4dc}
+.panel .acct{display:block;margin:0 0 6px;font:700 20px/1.3 Cinzel,Georgia,serif;letter-spacing:.04em}
+
+/* ---------- forms ---------- */
+form{margin:0}
+label{display:block;margin:18px 0 7px;color:var(--muted);font:600 11.5px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+input[type=text],input[type=password],input[type=email]{width:100%;padding:13px 14px;border-radius:2px;border:1px solid #e6c27a33;
+  background:#0a0f13;color:#fff;font-size:16px;font-family:inherit}
+input[type=text]:focus,input[type=password]:focus,input[type=email]:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #e6c27a1f}
+form .plaque{margin-top:26px}
+.form-foot{margin:18px 0 0;color:var(--muted);font-size:14px}
+
+/* ---------- alerts ---------- */
+.alert{padding:12px 14px;margin:0 0 16px;border-left:2px solid;background:#0a0f13;font-size:15px}
+.alert.err{border-color:#e2603f;color:#f3b6a4}
+.alert.ok{border-color:var(--jade);color:#b8f0d6}
+
+/* ---------- tables (account) ---------- */
+table{width:100%;border-collapse:collapse;margin:6px 0 4px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #e6c27a1f;font-size:15px}
+th{color:var(--muted);font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:128px 0 76px;background:var(--ink);border-bottom:1px solid #e6c27a1a}
+.hero .glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 520px at 76% 26%,#e6c27a26,transparent 62%),radial-gradient(700px 420px at 12% 92%,#3fdc9b0f,transparent 60%)}
+.hero .haze{position:absolute;inset:-8% -8% 0 40%;background:url(assets/splash.jpg) 62% 34%/cover no-repeat;
+  filter:blur(38px) saturate(1.15) brightness(.5);opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.24em;text-transform:uppercase}
+.dia{width:8px;height:8px;flex:none;transform:rotate(45deg);background:linear-gradient(180deg,#8ef7c8,var(--jade));box-shadow:0 0 12px #3fdc9b99}
+h1.wordmark{margin:0 0 20px;font:700 clamp(46px,6.4vw,84px)/.96 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fffaea 0,#f3dda6 40%,var(--gold) 62%,#a4762a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px #000)}
+.lead{max-width:520px;margin:0 0 30px;color:#ddd2ba;font-size:clamp(16px,1.35vw,18.5px);line-height:1.6}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;margin:34px 0 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none}
+.facts li{display:flex;align-items:center;gap:9px;color:var(--muted);font:600 11.5px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.facts li+li{margin-left:18px;padding-left:18px;border-left:1px solid var(--line)}
+.facts b{color:var(--cream);font-weight:700}
+
+/* framed art, the client's double hairline frame */
+.frame{position:relative;padding:11px;background:linear-gradient(180deg,#1a232a,#0a0f13);border:1px solid var(--line2);
+  box-shadow:0 34px 90px #000b,inset 0 0 0 1px #e6c27a14,0 0 0 1px #000}
+.frame:before{content:'';position:absolute;inset:5px;border:1px solid #e6c27a2e;pointer-events:none}
+.frame img{display:block;width:100%;height:auto}
+.frame .cn{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));box-shadow:0 0 10px #e6c27a66}
+.frame .cn.a{left:-5px;top:-5px}.frame .cn.b{right:-5px;top:-5px}.frame .cn.c{left:-5px;bottom:-5px}.frame .cn.d{right:-5px;bottom:-5px}
+.hero-art{margin:0 calc(-1 * max(0px,(100vw - 1128px) / 2)) 0 0}
+/* the frame bleeds past the container to the viewport edge, so the two right corner ornaments
+   would be cut in half; the double hairline carries the frame on that side instead */
+.hero-art .frame .cn.b,.hero-art .frame .cn.d{display:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{position:relative;padding:30px 26px 26px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #e6c27a26;border-top-color:#e6c27a55}
+.step:before{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}
+.step .n{margin:0;font:700 12px/1 Cinzel,Georgia,serif;letter-spacing:.28em;color:var(--jade);text-transform:uppercase}
+.step h3{margin:12px 0 8px;font:700 19px/1.25 Cinzel,Georgia,serif;letter-spacing:.05em;color:#fff4dc}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* client shots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.shots figure{margin:0}
+.shots figure.wide{grid-column:span 2}
+/* the two smaller shots come from clients at different aspect ratios (2.22:1 and 16:9); one shared
+   16:9 crop keeps their frames level instead of leaving a ragged bottom edge */
+.shots figure:not(.wide) .frame img{aspect-ratio:16/9;object-fit:cover;object-position:50% 45%}
+.shots figcaption{margin-top:12px;color:var(--muted);font:600 11px/1.4 Cinzel,Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
+
+/* news */
+.news{border:1px solid #e6c27a26;background:linear-gradient(180deg,#101820,#0a0f13)}
+.news article{display:grid;grid-template-columns:132px 1fr auto;gap:24px;align-items:center;padding:24px 26px;border-bottom:1px solid #e6c27a1f}
+.news article:last-child{border-bottom:0}
+.news .stamp{color:var(--jade);font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+.news h3{margin:0 0 4px;font:700 18px/1.3 Cinzel,Georgia,serif;letter-spacing:.04em;color:#fff4dc}
+.news p{margin:0;color:var(--muted);font-size:15px}
+.more{font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+p.more{margin:20px 0 0;font-size:12px}
+
+/* final band + footer */
+.final{position:relative;overflow:hidden;padding:96px 0;text-align:center;border-top:1px solid #e6c27a1f;
+  background:radial-gradient(760px 340px at 50% 118%,#e6c27a26,transparent 70%),var(--ink)}
+.final h2{margin:0 0 12px;font:700 clamp(26px,3.4vw,42px)/1.1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6dd,#e8c98a 60%,#b98a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:var(--muted);margin:0 0 28px}
+.final .cta-row{justify-content:center}
+footer{padding:30px 0;border-top:1px solid #e6c27a1a}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+footer a,footer span{color:#8d8371;font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+footer a:hover{color:var(--gold)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+
+/* dust */
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#ffd98a;box-shadow:0 0 12px 3px #ffb43f66;opacity:0;animation:rise 14s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.75}100%{transform:translateY(-70vh) translateX(34px);opacity:0}}
+.dust i:nth-child(1){left:8%;animation-delay:0s}.dust i:nth-child(2){left:21%;animation-delay:3.5s;animation-duration:17s}
+.dust i:nth-child(3){left:34%;animation-delay:7s}.dust i:nth-child(4){left:47%;animation-delay:1.5s;animation-duration:19s}
+.dust i:nth-child(5){left:61%;animation-delay:5s}.dust i:nth-child(6){left:74%;animation-delay:9s;animation-duration:16s}
+.dust i:nth-child(7){left:86%;animation-delay:2.5s}.dust i:nth-child(8){left:94%;animation-delay:6.5s;animation-duration:20s}
+
+/* RTL / Arabic: Amiri carries the headings and the labels, the plaque keeps its shape */
+html[dir=rtl] body{font-family:Amiri,serif;font-size:17.5px}
+html[dir=rtl] h1.wordmark,html[dir=rtl] .h2,html[dir=rtl] .final h2,html[dir=rtl] .page-h1,html[dir=rtl] .panel h2{font-family:Amiri,serif;letter-spacing:0;text-transform:none}
+html[dir=rtl] .brand,html[dir=rtl] .bar nav a,html[dir=rtl] .plaque>span,html[dir=rtl] .facts li,html[dir=rtl] .step .n,
+html[dir=rtl] .news .stamp,html[dir=rtl] label,html[dir=rtl] th,html[dir=rtl] footer a,html[dir=rtl] footer span,
+html[dir=rtl] .shots figcaption,html[dir=rtl] .eyebrow,html[dir=rtl] .news .more{font-family:Amiri,serif;letter-spacing:0;text-transform:none;font-size:15px}
+html[dir=rtl] .lead{max-width:none}
+/* no bleed in RTL: an overflowing child on the left makes the whole page shift under dir=rtl, which
+   clipped the wordmark at the right edge. The frame sits inside the container instead. */
+html[dir=rtl] .hero-art{margin:0}
+html[dir=rtl] td,html[dir=rtl] th{text-align:right}
+html[dir=rtl] .alert{border-left:0;border-right:2px solid}
+html[dir=rtl] .alert.err{border-color:#e2603f}
+html[dir=rtl] .alert.ok{border-color:var(--jade)}
+
+@media(max-width:960px){
+  .facts{flex-direction:column;align-items:flex-start;gap:9px}
+  .facts li+li{margin-left:0;padding-left:0;border-left:0}
+  .eyebrow{font-size:10.5px;letter-spacing:.18em}
+  .hero{padding:112px 0 64px}
+  .hero-in{grid-template-columns:1fr;gap:38px}
+  .hero-art{order:-1;margin:0}
+  html[dir=rtl] .hero-art{margin:0}
+  .steps{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .shots figure.wide{grid-column:span 1}
+  .news article{grid-template-columns:1fr;gap:8px}
+  .bar nav{gap:14px}
+  .bar nav a:not(.lang):not(.plaque){display:none}
+  .bar>.wrap{height:66px}
+  main{padding-top:66px}
+  .page-h1{padding-top:40px}
+}
+@media(max-width:560px){
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:14px}
+  .brand span{display:none}
+  .bar nav{gap:12px}
+  .bar nav .plaque>span{padding:10px 20px;font-size:11px}
+  .plaque>span{padding:14px 32px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.dust,.plaque>span{animation:none!important}}
+
+/* ---------- additions for the published site ---------- */
+.needs{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:15px}
+.needs li{margin:0 0 9px}
+html[dir=rtl] .needs{padding:0 18px 0 0}
+.dl-meta{margin:16px 0 0;color:var(--muted);font-size:13.5px}
+.dl-meta b{color:var(--cream);font-weight:700}
+.builds{margin:14px 0 0}
+.bar nav a.lang[hidden]{display:none}

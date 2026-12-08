@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Home - Black Lotus</title>
+<meta name="description" content="An Android Conquer-style server: install the client, create your account, and read the news.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Lotus">
+<meta property="og:title" content="Home - Black Lotus">
+<meta property="og:description" content="An Android Conquer-style server: install the client, create your account, and read the news.">
+<meta property="og:image" content="https://blacklotusdev8.github.io/blacklotus-site/assets/splash.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css">
+</head>
+<body class="home" data-page="home">
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M16 2l4.6 9.4L30 16l-9.4 4.6L16 30l-4.6-9.4L2 16l9.4-4.6z' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/><path d='M16 8.4l2.7 4.9 4.9 2.7-4.9 2.7L16 23.6l-2.7-4.9-4.9-2.7 4.9-2.7z' fill='currentColor' opacity='.35'/></svg><span data-i18n="brand">Black Lotus</span></a>
+<nav>
+<a href="index.html" data-i18n="nav_home">Home</a>
+<a href="news.html" data-i18n="nav_news">News</a>
+<a href="download.html" data-i18n="nav_download">Download</a>
+<a class="lang" href="#" id="lang-toggle" data-i18n="lang_switch">العربية</a>
+<a class="plaque sm" href="account.html"><span data-i18n="cta_account">Create account</span></a>
+</nav>
+</div></header>
+<main>
+<section class="hero"><div class="haze"></div><div class="glow"></div>
+<div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap hero-in"><div class="hero-copy">
+<p class="eyebrow"><i class="dia"></i><span data-i18n="eyebrow">Android client &middot; Arabic &amp; English</span></p>
+<h1 class="wordmark" data-i18n="brand">Black Lotus</h1>
+<p class="lead" data-i18n="lead">Install the client, create your account, and sign in with the same name and password. Your character, your guild, your gear live on our own server.</p>
+<div class="cta-row">
+<a class="plaque" href="download.html" data-dl-link><span data-i18n="cta_download">Download client</span></a>
+<a class="plaque ghost" href="account.html"><span data-i18n="cta_account">Create account</span></a>
+</div>
+<ul class="facts">
+<li data-i18n="fact1"><b>Android</b> client</li>
+<li data-i18n="fact2"><b>Free</b> account</li>
+<li data-i18n="fact3"><b>AR / EN</b> interface</li>
+</ul>
+</div><figure class="hero-art"><div class="frame">
+<img src="assets/splash.jpg" alt="The client's splash art: a blade-drawn wanderer on the sand road" data-i18n-alt="alt_splash">
+<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i></div></figure>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="h2" data-i18n="how_h">How to start</h2><div class="rule"><i></i><b></b><i></i></div>
+<p class="kicker" data-i18n="how_kicker">The client is ready to download now. Account creation opens when the public server address is live, and it is announced in the news.</p>
+<div class="steps">
+<div class="step"><p class="n" data-i18n="step1_n">Step one</p><h3 data-i18n="step1_h">Install the client</h3><p data-i18n="step1_p">Download the Android build and allow installs from your browser when Android asks.</p></div>
+<div class="step"><p class="n" data-i18n="step2_n">Step two</p><h3 data-i18n="step2_h">Create your account</h3><p data-i18n="step2_p">Pick a name and a password, and confirm your e-mail from the message we send you.</p></div>
+<div class="step"><p class="n" data-i18n="step3_n">Step three</p><h3 data-i18n="step3_h">Sign in and play</h3><p data-i18n="step3_p">Open the game, type the same name and password, and the world is yours.</p></div>
+</div></div></section>
+<section class="sec alt"><div class="wrap"><h2 class="h2" data-i18n="inside_h">Inside the client</h2><div class="rule"><i></i><b></b><i></i></div>
+<div class="shots">
+<figure class="wide"><div class="frame"><img src="assets/ingame.jpg" alt="In-world view: a town on the starting map" loading="lazy" data-i18n-alt="alt_world">
+<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i></div><figcaption data-i18n="cap_world">In the world</figcaption></figure>
+<figure><div class="frame"><img src="assets/start.jpg" alt="The client start screen" loading="lazy" data-i18n-alt="alt_start">
+<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i></div><figcaption data-i18n="cap_start">The start screen</figcaption></figure>
+<figure><div class="frame"><img src="assets/trials.jpg" alt="The Trials panel: Facet Rift bosses and their drops" loading="lazy" data-i18n-alt="alt_trials">
+<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i></div><figcaption data-i18n="cap_trials">Trials &middot; Facet Rift</figcaption></figure>
+</div></div></section>
+<section class="sec"><div class="wrap"><h2 class="h2" data-i18n="news_h">News</h2><div class="rule"><i></i><b></b><i></i></div>
+<div class="news" id="news" data-limit="3"></div>
+<p class="more"><a href="news.html" data-i18n="news_all">All news</a></p></div></section>
+<section class="final"><div class="wrap"><h2 data-i18n="final_h">The road is open</h2><p data-i18n="final_p">Create an account, install the client, and walk in.</p>
+<div class="cta-row"><a class="plaque ghost" href="account.html"><span data-i18n="cta_account">Create account</span></a>
+<a class="plaque" href="download.html" data-dl-link><span data-i18n="cta_download">Download client</span></a></div></div></section>
+</main>
+<footer><div class="wrap"><span data-i18n="brand">Black Lotus</span><nav class="foot-nav">
+<a href="news.html" data-i18n="nav_news">News</a>
+<a href="download.html" data-i18n="nav_download">Download</a>
+<a href="account.html" data-i18n="cta_account">Create account</a>
+<a href="https://github.com/blacklotusdev8/blacklotus_live_runner/releases" rel="noopener" data-i18n="foot_builds">All builds</a>
+</nav></div></footer>
+<script src="site-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
