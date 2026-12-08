@@ -224,6 +224,8 @@ html[dir=rtl] .alert.ok{border-color:var(--jade)}
 
 /* ---------- additions for the published site ---------- */
 .needs{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:15px}
+html[dir=rtl] .facts li+li{margin-left:0;padding-left:0;border-left:0;margin-right:18px;padding-right:18px;border-right:1px solid var(--line)}
+@media(max-width:960px){html[dir=rtl] .facts li+li{margin-right:0;padding-right:0;border-right:0}}
 .needs li{margin:0 0 9px}
 html[dir=rtl] .needs{padding:0 18px 0 0}
 .dl-meta{margin:16px 0 0;color:var(--muted);font-size:13.5px}
