@@ -19,6 +19,12 @@ Published with GitHub Pages from `main` at <https://blacklotusdev8.github.io/bla
 | `news.json` | The news entries |
 | `assets/` | The client's art, the two fonts (Cinzel, Amiri), the favicon |
 
+## Caching
+
+The pages link `game.css`, `site-config.js` and `app.js` with a `?v=` number. GitHub Pages serves them
+with a short cache lifetime, so bump that number in all four pages whenever one of those three files
+changes, or a returning visitor keeps the old copy.
+
 ## Settings
 
 `site-config.js` is the only file to edit when something moves.
