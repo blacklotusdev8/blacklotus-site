@@ -15,11 +15,11 @@
       cta_download: "Download client",
       cta_signin: "Sign in",
       lang_switch: "العربية",
-      eyebrow: "Android client &middot; Arabic &amp; English",
+      eyebrow: "Android client",
       lead: "Install the client, create your account, and sign in with the same name and password. Your character, your guild, your gear live on our own server.",
       fact1: "<b>Android</b> client",
       fact2: "<b>Free</b> account",
-      fact3: "<b>AR / EN</b> interface",
+      fact3: "<b>AR / EN</b> site",
       how_h: "How to start",
       how_kicker: "The client is ready to download now. Account creation opens when the public server address is live, and it is announced in the news.",
       step1_n: "Step one", step1_h: "Install the client",
@@ -44,7 +44,7 @@
       dl_h1: "Download",
       dl_all: "All builds",
       dl_meta_wait: "Looking up the newest build&hellip;",
-      dl_meta: "Newest build: <b>{name}</b> &middot; {date} &middot; {size}",
+      dl_meta: "Newest build: <b>{asset}</b> &middot; {date} &middot; {size}",
       dl_meta_fail: "The build list could not be read just now. Open All builds.",
       dl_note: "Android only. Allow installs from your browser when Android asks. The build is signed outside Google Play, so Android may warn about an unknown app before it installs.",
       acc_h: "One account, two doors",
@@ -72,11 +72,11 @@
       cta_download: "تحميل اللعبة",
       cta_signin: "تسجيل الدخول",
       lang_switch: "EN",
-      eyebrow: "لعبة أندرويد &middot; عربي وإنجليزي",
+      eyebrow: "لعبة أندرويد",
       lead: "ثبّت اللعبة، وأنشئ حسابك هنا، وسجّل الدخول بنفس الاسم والباسورد. شخصيتك ونقابتك ومعداتك على سيرفرنا.",
       fact1: "<b>أندرويد</b> اللعبة",
       fact2: "<b>مجانا</b> الحساب",
-      fact3: "<b>عربي / إنجليزي</b> الواجهة",
+      fact3: "<b>عربي / إنجليزي</b> الموقع",
       how_h: "إزاي تبدأ",
       how_kicker: "اللعبة جاهزة للتحميل دلوقتي. إنشاء الحسابات بيفتح لما عنوان السيرفر العام يشتغل، وهيتعلن في الأخبار.",
       step1_n: "الخطوة الأولى", step1_h: "ثبّت اللعبة",
@@ -101,7 +101,7 @@
       dl_h1: "تحميل اللعبة",
       dl_all: "كل النسخ",
       dl_meta_wait: "بندوّر على أحدث نسخة&hellip;",
-      dl_meta: "أحدث نسخة: <b>{name}</b> &middot; {date} &middot; {size}",
+      dl_meta: "أحدث نسخة: <b>{asset}</b> &middot; {date} &middot; {size}",
       dl_meta_fail: "مش قادرين نقرأ قائمة النسخ دلوقتي. افتح كل النسخ.",
       dl_note: "للأندرويد فقط. اسمح بالتثبيت من المتصفح لما الأندرويد يسأل. النسخة متوقّعة خارج جوجل بلاي، فالأندرويد ممكن يحذّرك من تطبيق غير معروف قبل التثبيت.",
       acc_h: "حساب واحد، بابين",
@@ -215,7 +215,7 @@
     });
     all("[data-dl-meta]").forEach(function (el) {
       el.innerHTML = t("dl_meta")
-        .replace("{name}", esc(release.name))
+        .replace("{asset}", esc(release.asset))
         .replace("{date}", esc(fmtDate(release.date)))
         .replace("{size}", esc(mb(release.size)));
     });
