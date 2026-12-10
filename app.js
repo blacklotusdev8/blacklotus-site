@@ -49,6 +49,9 @@
       install_3_p: "Black Lotus connects to the game server on its own. Nothing else to set up.",
       install_android: "Android",
       install_version: "version",
+      install_3_h_sw: "Point it at the server",
+      install_3_p_sw: "Open the IP Switcher, type the address your server operator gave you, and let it rebuild the game. Then open the game.",
+      switcher_label: "Also install the IP Switcher",
     },
     ar: {
       brand: "بلاك لوتس",
@@ -93,6 +96,9 @@
       install_3_p: "بلاك لوتس بتوصل بالسيرفر لوحدها، مفيش أي إعداد تاني.",
       install_android: "أندرويد",
       install_version: "إصدار",
+      install_3_h_sw: "وجّهها على السيرفر",
+      install_3_p_sw: "افتح الـIP Switcher، اكتب العنوان اللي مسؤول السيرفر باعته لك، وسيبه يعيد بناء اللعبة. بعدين افتح اللعبة.",
+      switcher_label: "نزّل كمان الـIP Switcher",
     }
   };
 
@@ -194,6 +200,20 @@
     }
     var news = document.getElementById("hero-news");
     if (news) news.classList.add("ghost");
+
+    // "direct": the build already knows its address. "switcher": the player sets it.
+    var sw = (c.mode === "switcher") && c.switcher && c.switcher.url;
+    if (sw) {
+      var h3 = document.getElementById("step3-h");
+      var pp = document.getElementById("step3-p");
+      if (h3) h3.textContent = t("install_3_h_sw");
+      if (pp) pp.textContent = t("install_3_p_sw");
+      all("[data-sw-only]").forEach(function (el) { el.hidden = false; });
+      all("[data-sw-link]").forEach(function (el) {
+        el.setAttribute("href", c.switcher.url);
+        el.setAttribute("rel", "noopener");
+      });
+    }
   }
 
   function applyLang(l) {
