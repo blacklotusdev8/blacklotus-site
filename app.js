@@ -37,7 +37,18 @@
       title_home: "Home",
       title_news: "News and updates",
       title_download: "Game access",
-      title_account: "Game access"
+      title_account: "Game access",
+      download: "Download",
+      install_h: "Install the game",
+      install_p: "The Android client. Two taps and it is on your phone.",
+      install_1_h: "Download the file",
+      install_1_p: "Use the button above, on the phone you want to play on.",
+      install_2_h: "Allow the install",
+      install_2_p: "Open the file and let Android install it. If it asks about installing from this app, allow it, then tap Install.",
+      install_3_h: "Open the game",
+      install_3_p: "Black Lotus connects to the game server on its own. Nothing else to set up.",
+      install_android: "Android",
+      install_version: "version",
     },
     ar: {
       brand: "بلاك لوتس",
@@ -70,7 +81,18 @@
       title_home: "الرئيسية",
       title_news: "الأخبار والتحديثات",
       title_download: "الدخول للعبة",
-      title_account: "الدخول للعبة"
+      title_account: "الدخول للعبة",
+      download: "تحميل",
+      install_h: "تثبيت اللعبة",
+      install_p: "نسخة الأندرويد. تثبيت على موبايلك في خطوتين.",
+      install_1_h: "نزّل الملف",
+      install_1_p: "من الزرار اللي فوق، على الموبايل اللي هتلعب عليه.",
+      install_2_h: "اسمح بالتثبيت",
+      install_2_p: "افتح الملف وخلي أندرويد يثبته. لو سألك عن التثبيت من التطبيق ده، اسمح وبعدين اضغط تثبيت.",
+      install_3_h: "افتح اللعبة",
+      install_3_p: "بلاك لوتس بتوصل بالسيرفر لوحدها، مفيش أي إعداد تاني.",
+      install_android: "أندرويد",
+      install_version: "إصدار",
     }
   };
 
@@ -147,6 +169,33 @@
     });
   }
 
+
+  // The download switch. Everything below is inert until S.client.url is set.
+  function applyClient() {
+    var c = S.client || {};
+    var url = c.url || "";
+    if (!url) return;
+    all("[data-dl-only]").forEach(function (el) { el.hidden = false; });
+    all("[data-dl-link]").forEach(function (el) {
+      el.setAttribute("href", url);
+      el.setAttribute("rel", "noopener");
+    });
+    var meta = document.getElementById("install-meta");
+    if (meta) {
+      var bits = [t("install_android")];
+      if (c.size) bits.push(c.size);
+      if (c.version) bits.push(t("install_version") + " " + c.version);
+      meta.textContent = bits.join(" \u00b7 ");
+    }
+    var sha = document.getElementById("install-sha");
+    if (sha) {
+      sha.textContent = c.sha256 ? "SHA-256 " + c.sha256 : "";
+      sha.hidden = !c.sha256;
+    }
+    var news = document.getElementById("hero-news");
+    if (news) news.classList.add("ghost");
+  }
+
   function applyLang(l) {
     lang = (l === "ar") ? "ar" : "en";
     var root = document.documentElement;
@@ -171,7 +220,7 @@
       tog.setAttribute("lang", lang === "ar" ? "en" : "ar");
     }
     renderNews();
-
+    applyClient();
 
     try { localStorage.setItem("bl-lang", lang); } catch (e) {}
   }
