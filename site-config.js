@@ -12,7 +12,7 @@ window.SITE = {
   newsUrl: "news.json",
   client: {
     mode: "direct",
-    url: "", sha256: "", size: "", version: "",
+    url: "", sha256: "", size: "355 MB", version: "1.1.2.3",
     switcher: { url: "", sha256: "", size: "" }
   }
 };

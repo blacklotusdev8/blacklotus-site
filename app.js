@@ -185,6 +185,13 @@
     if (!url) {
       // No release yet: the section says the client is coming and offers no control.
       all("[data-soon-only]").forEach(function (el) { el.hidden = false; });
+      var soon = document.getElementById("soon-meta");
+      if (soon) {
+        var sb = [t("install_android")];
+        if (c.size) sb.push(c.size);
+        if (c.version) sb.push(t("install_version") + " " + c.version);
+        soon.textContent = sb.length > 1 ? sb.join(" \u00b7 ") : "";
+      }
       return;
     }
     all("[data-soon-only]").forEach(function (el) { el.hidden = true; });
