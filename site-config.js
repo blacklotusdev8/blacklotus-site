@@ -6,13 +6,16 @@
 
    client.mode picks the install steps: "direct" when the build already knows its
    server address, "switcher" when the player sets it with the IP Switcher app.
-   client.switcher is used only by "switcher". */
+   client.switcher is used only by "switcher".
+
+   client.server is the address the build is baked with, shown in step 3. Leave it
+   empty and step 3 makes no claim about finding a server. */
 window.SITE = {
   name: "Black Lotus",
   newsUrl: "news.json",
   client: {
     mode: "direct",
-    url: "", sha256: "", size: "355 MB", version: "1.1.2.3",
+    url: "", sha256: "", size: "", version: "", server: "",
     switcher: { url: "", sha256: "", size: "" }
   }
 };

@@ -47,7 +47,8 @@
       install_2_h: "Allow the install",
       install_2_p: "Open the file and let Android install it. If it asks about installing from this app, allow it, then tap Install.",
       install_3_h: "Open the game",
-      install_3_p: "Black Lotus connects to the game server on its own. Nothing else to set up.",
+      install_3_p: "Open the game.",
+      install_3_p_server: "It connects to {s}.",
       install_android: "Android",
       install_version: "version",
       install_3_h_sw: "Point it at the server",
@@ -95,7 +96,8 @@
       install_2_h: "اسمح بالتثبيت",
       install_2_p: "افتح الملف وخلي أندرويد يثبته. لو سألك عن التثبيت من التطبيق ده، اسمح وبعدين اضغط تثبيت.",
       install_3_h: "افتح اللعبة",
-      install_3_p: "بلاك لوتس بتوصل بالسيرفر لوحدها، مفيش أي إعداد تاني.",
+      install_3_p: "افتح اللعبة.",
+      install_3_p_server: "بتتصل بالسيرفر {s}.",
       install_android: "أندرويد",
       install_version: "إصدار",
       install_3_h_sw: "وجّهها على السيرفر",
@@ -185,13 +187,6 @@
     if (!url) {
       // No release yet: the section says the client is coming and offers no control.
       all("[data-soon-only]").forEach(function (el) { el.hidden = false; });
-      var soon = document.getElementById("soon-meta");
-      if (soon) {
-        var sb = [t("install_android")];
-        if (c.size) sb.push(c.size);
-        if (c.version) sb.push(t("install_version") + " " + c.version);
-        soon.textContent = sb.length > 1 ? sb.join(" \u00b7 ") : "";
-      }
       return;
     }
     all("[data-soon-only]").forEach(function (el) { el.hidden = true; });
@@ -215,11 +210,12 @@
     var news = document.getElementById("hero-news");
     if (news) news.classList.add("ghost");
 
-    // "direct": the build already knows its address. "switcher": the player sets it.
+    // Step 3 never claims the client finds a server unless the config names one:
+    // "direct" builds carry the address, "switcher" builds take it from the player.
+    var h3 = document.getElementById("step3-h");
+    var pp = document.getElementById("step3-p");
     var sw = (c.mode === "switcher") && c.switcher && c.switcher.url;
     if (sw) {
-      var h3 = document.getElementById("step3-h");
-      var pp = document.getElementById("step3-p");
       if (h3) h3.textContent = t("install_3_h_sw");
       if (pp) pp.textContent = t("install_3_p_sw");
       all("[data-sw-only]").forEach(function (el) { el.hidden = false; });
@@ -227,6 +223,8 @@
         el.setAttribute("href", c.switcher.url);
         el.setAttribute("rel", "noopener");
       });
+    } else if (pp) {
+      pp.textContent = t("install_3_p") + (c.server ? " " + t("install_3_p_server").replace("{s}", c.server) : "");
     }
   }
 
