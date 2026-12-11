@@ -139,7 +139,7 @@ h1.wordmark{margin:0 0 20px;font:700 clamp(46px,6.4vw,84px)/.96 Cinzel,Georgia,s
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .step{position:relative;padding:30px 26px 26px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #e6c27a26;border-top-color:#e6c27a55}
 .step:before{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}
-.step .n{margin:0;font:700 12px/1 Cinzel,Georgia,serif;letter-spacing:.28em;color:var(--jade);text-transform:uppercase}
+.step .n{margin:0;font:700 12px/1 Cinzel,Georgia,serif;letter-spacing:.28em;color:var(--gold-lo);text-transform:uppercase}
 .step h3{margin:12px 0 8px;font:700 19px/1.25 Cinzel,Georgia,serif;letter-spacing:.05em;color:#fff4dc}
 .step p{margin:0;color:var(--muted);font-size:15px}
 
