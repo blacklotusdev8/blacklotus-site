@@ -41,6 +41,7 @@
       download: "Download",
       install_h: "Install the game",
       install_p: "The Android client. Two taps and it is on your phone.",
+      install_soon: "The Android client is coming. We will publish it here the day it connects to the public server.",
       install_1_h: "Download the file",
       install_1_p: "Use the button above, on the phone you want to play on.",
       install_2_h: "Allow the install",
@@ -88,6 +89,7 @@
       download: "تحميل",
       install_h: "تثبيت اللعبة",
       install_p: "نسخة الأندرويد. تثبيت على موبايلك في خطوتين.",
+      install_soon: "نسخة الأندرويد جاية. هننشرها هنا أول ما تتصل بالسيرفر العام.",
       install_1_h: "نزّل الملف",
       install_1_p: "من الزرار اللي فوق، على الموبايل اللي هتلعب عليه.",
       install_2_h: "اسمح بالتثبيت",
@@ -180,7 +182,12 @@
   function applyClient() {
     var c = S.client || {};
     var url = c.url || "";
-    if (!url) return;
+    if (!url) {
+      // No release yet: the section says the client is coming and offers no control.
+      all("[data-soon-only]").forEach(function (el) { el.hidden = false; });
+      return;
+    }
+    all("[data-soon-only]").forEach(function (el) { el.hidden = true; });
     all("[data-dl-only]").forEach(function (el) { el.hidden = false; });
     all("[data-dl-link]").forEach(function (el) {
       el.setAttribute("href", url);
