@@ -51,6 +51,23 @@
       install_3_p_server: "It connects to {s}.",
       install_android: "Android",
       install_version: "version",
+      signup_h: "Create your account",
+      signup_p: "One name, one account. It is the name other players will see.",
+      f_name: "Player name",
+      f_mail: "Email",
+      f_pass: "Password",
+      f_pass2: "Repeat the password",
+      f_hint: "Eight characters or more. Your name is 3 to 16 letters, numbers or underscore.",
+      f_send: "Create the account",
+      f_sending: "Creating it…",
+      su_ok: "Account created.",
+      su_next: "Keep the name and password: they are what you sign in with in the game.",
+      err_name: "The player name needs 3 to 16 letters, numbers or underscore.",
+      err_mail: "That email does not look right.",
+      err_pass: "The password needs at least eight characters.",
+      err_pass2: "The two passwords do not match.",
+      err_taken: "That name is taken. Try another.",
+      err_failed: "The account was not created. Try again.",
       install_3_h_sw: "Point it at the server",
       install_3_p_sw: "Open the IP Switcher, type the address your server operator gave you, and let it rebuild the game. Then open the game.",
       switcher_label: "Also install the IP Switcher",
@@ -100,6 +117,23 @@
       install_3_p_server: "بتتصل بالسيرفر {s}.",
       install_android: "أندرويد",
       install_version: "إصدار",
+      signup_h: "اعمل حسابك",
+      signup_p: "اسم واحد وحساب واحد. ده الاسم اللي اللاعبين هيشوفوه.",
+      f_name: "اسم اللاعب",
+      f_mail: "الإيميل",
+      f_pass: "كلمة السر",
+      f_pass2: "كرر كلمة السر",
+      f_hint: "٨ حروف أو أكتر. الاسم من ٣ لـ ١٦ حرف أو رقم أو شرطة سفلية.",
+      f_send: "اعمل الحساب",
+      f_sending: "بنجهزه…",
+      su_ok: "الحساب اتعمل.",
+      su_next: "احفظ الاسم وكلمة السر، بيهم هتدخل اللعبة.",
+      err_name: "الاسم لازم من ٣ لـ ١٦ حرف أو رقم أو شرطة سفلية.",
+      err_mail: "الإيميل ده مش مظبوط.",
+      err_pass: "كلمة السر لازم ٨ حروف على الأقل.",
+      err_pass2: "كلمتين السر مش زي بعض.",
+      err_taken: "الاسم ده محجوز. جرّب غيره.",
+      err_failed: "الحساب ماتعملش. جرّب تاني.",
       install_3_h_sw: "وجّهها على السيرفر",
       install_3_p_sw: "افتح الـIP Switcher، اكتب العنوان اللي مسؤول السيرفر باعته لك، وسيبه يعيد بناء اللعبة. بعدين افتح اللعبة.",
       switcher_label: "نزّل كمان الـIP Switcher",
@@ -228,6 +262,93 @@
     }
   }
 
+  // The signup switch. The form posts JSON to S.signupUrl; while that is empty the
+  // page says signup is closed and the form never appears, so nothing here can
+  // promise an account the site cannot create.
+  var suState = { errKey: null, done: null };
+
+  function suPaint() {
+    var form = document.getElementById("signup");
+    if (!form) return;
+    var done = document.getElementById("su-done");
+    var err = document.getElementById("su-err");
+    var closed = document.getElementById("su-closed");
+    var url = S.signupUrl || "";
+    if (!url) {
+      form.hidden = true;
+      if (done) done.hidden = true;
+      if (err) err.hidden = true;
+      if (closed) closed.hidden = false;
+      return;
+    }
+    if (closed) closed.hidden = true;
+    var showing = suState.done ? "done" : "form";
+    form.hidden = showing === "done";
+    if (done) done.hidden = showing !== "done";
+    var who = document.getElementById("su-who");
+    if (who) who.textContent = suState.done || "";
+    if (err) {
+      err.textContent = suState.errKey ? t(suState.errKey) : "";
+      err.hidden = !suState.errKey || showing === "done";
+    }
+  }
+
+  function suFail(key) {
+    suState.errKey = key;
+    suState.done = null;
+    suPaint();
+    var err = document.getElementById("su-err");
+    if (err) err.scrollIntoView({ block: "center" });
+  }
+
+  function suBind() {
+    var form = document.getElementById("signup");
+    if (!form || form.getAttribute("data-bound")) return;
+    form.setAttribute("data-bound", "1");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = (document.getElementById("su-name").value || "").trim();
+      var mail = (document.getElementById("su-mail").value || "").trim();
+      var p1 = document.getElementById("su-pass").value || "";
+      var p2 = document.getElementById("su-pass2").value || "";
+      if (!/^[A-Za-z0-9_\u0600-\u06FF]{3,16}$/.test(name)) return suFail("err_name");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return suFail("err_mail");
+      if (p1.length < 8) return suFail("err_pass");
+      if (p1 !== p2) return suFail("err_pass2");
+      var btn = document.getElementById("su-send");
+      var label = btn ? btn.querySelector("span") : null;
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = t("f_sending");
+      suState.errKey = null;
+      suPaint();
+      fetch(S.signupUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, email: mail, password: p1 })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; });
+      }).then(function (res) {
+        if (res.r.ok && res.j && res.j.ok !== false) {
+          suState.done = name;
+          suState.errKey = null;
+          suPaint();
+          return;
+        }
+        suFail(res.r.status === 409 || (res.j && res.j.error === "taken") ? "err_taken" : "err_failed");
+      }).catch(function () {
+        suFail("err_failed");
+      }).then(function () {
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = t("f_send");
+      });
+    });
+  }
+
+  function applySignup() {
+    suBind();
+    suPaint();
+  }
+
   function applyLang(l) {
     lang = (l === "ar") ? "ar" : "en";
     var root = document.documentElement;
@@ -253,6 +374,7 @@
     }
     renderNews();
     applyClient();
+    applySignup();
 
     try { localStorage.setItem("bl-lang", lang); } catch (e) {}
   }

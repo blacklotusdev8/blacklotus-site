@@ -89,12 +89,15 @@ input[type=text],input[type=password],input[type=email]{width:100%;padding:13px 
   background:#0a0f13;color:#fff;font-size:16px;font-family:inherit}
 input[type=text]:focus,input[type=password]:focus,input[type=email]:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #e6c27a1f}
 form .plaque{margin-top:26px}
-.form-foot{margin:18px 0 0;color:var(--muted);font-size:14px}
+.form-foot{margin:14px 0 0;color:var(--muted);font-size:14px}
+.panel-lead{margin:0 0 4px;color:var(--muted);font-size:15px}
+#signup .plaque{margin-top:22px}
+#su-done .acct{color:#fff4dc;margin:14px 0 6px}
 
 /* ---------- alerts ---------- */
 .alert{padding:12px 14px;margin:0 0 16px;border-left:2px solid;background:#0a0f13;font-size:15px}
 .alert.err{border-color:#e2603f;color:#f3b6a4}
-.alert.ok{border-color:var(--jade);color:#b8f0d6}
+.alert.ok{border-color:var(--gold);color:#fff4dc}
 
 /* ---------- tables (account) ---------- */
 table{width:100%;border-collapse:collapse;margin:6px 0 4px}

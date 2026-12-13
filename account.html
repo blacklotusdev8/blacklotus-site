@@ -12,7 +12,7 @@
 <meta property="og:description" content="Game access and news from Black Lotus.">
 <meta property="og:image" content="https://blacklotusdev8.github.io/blacklotus-site/assets/splash.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="game.css?v=15">
+<link rel="stylesheet" href="game.css?v=16">
 </head>
 <body class="" data-page="account">
 <header class="bar"><div class="wrap">
@@ -26,14 +26,34 @@
 <main>
 <h1 class="page-h1" data-i18n="access_h">Game access</h1>
 <section class="sec"><div class="wrap"><div class="narrow"><div class="panel">
-<p data-i18n="access_p">Account signup is closed. We’ll publish the Android client once it connects to the public server.</p>
+<h2 data-i18n="signup_h">Create your account</h2>
+<p class="panel-lead" data-i18n="signup_p">One name, one account. It is the name other players will see.</p>
+<div class="alert err" id="su-err" role="alert" hidden></div>
+<form id="signup" novalidate>
+<label for="su-name" data-i18n="f_name">Player name</label>
+<input type="text" id="su-name" name="name" autocomplete="username" spellcheck="false" required>
+<label for="su-mail" data-i18n="f_mail">Email</label>
+<input type="email" id="su-mail" name="email" autocomplete="email" spellcheck="false" required>
+<label for="su-pass" data-i18n="f_pass">Password</label>
+<input type="password" id="su-pass" name="password" autocomplete="new-password" required>
+<label for="su-pass2" data-i18n="f_pass2">Repeat the password</label>
+<input type="password" id="su-pass2" name="password2" autocomplete="new-password" required>
+<p class="form-foot" data-i18n="f_hint">Eight characters or more. Your name is 3 to 16 letters, numbers or underscore.</p>
+<button class="plaque" type="submit" id="su-send"><span data-i18n="f_send">Create the account</span></button>
+</form>
+<div id="su-done" hidden>
+<div class="alert ok" id="su-ok" data-i18n="su_ok">Account created.</div>
+<p class="acct" id="su-who"></p>
+<p data-i18n="su_next">Keep the name and password: they are what you sign in with in the game.</p>
+</div>
+<p id="su-closed" data-i18n="access_p">Account signup is closed. We’ll publish the Android client once it connects to the public server.</p>
 <p><a href="news.html" data-i18n="news_all">All news</a></p>
 </div></div></div></section>
 </main>
 <footer><div class="wrap"><span data-i18n="brand">Black Lotus</span><nav class="foot-nav">
 <a href="news.html" data-i18n="nav_news">News</a>
 </nav></div></footer>
-<script src="site-config.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="site-config.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
