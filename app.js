@@ -279,9 +279,11 @@
       if (done) done.hidden = true;
       if (err) err.hidden = true;
       if (closed) closed.hidden = false;
+      all("[data-su-form]").forEach(function (el) { el.hidden = true; });
       return;
     }
     if (closed) closed.hidden = true;
+    all("[data-su-form]").forEach(function (el) { el.hidden = false; });
     var showing = suState.done ? "done" : "form";
     form.hidden = showing === "done";
     if (done) done.hidden = showing !== "done";
